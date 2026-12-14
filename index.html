@@ -66,20 +66,13 @@
             text-shadow: 0 0 20px rgba(76, 174, 79, 0.3), 0 0 40px rgba(27, 67, 44, 0.4);
         }
 
-        /* Keep Blockonomics payment modals/popups/iframes at maximum z-index above all page elements */
+        /* Keep Blockonomics payment modals/popups/iframes above page elements */
         .blockonomics-modal,
         .blockonomics-overlay,
-        .blockonomics-popup-elevated,
         [id*="blockonomics"]:not(blockonomics-pay-button),
         [class*="blockonomics"]:not(blockonomics-pay-button),
         iframe[src*="blockonomics.co"] {
             z-index: 2147483647 !important;
-        }
-
-        /* Suppress Follow on X button while Blockonomics payment modal is active */
-        body.blockonomics-modal-open #follow-x-btn {
-            z-index: 0 !important;
-            pointer-events: none !important;
         }
     </style>
 </head>
@@ -162,7 +155,7 @@
 
                 <!-- Blockonomics Direct Crypto Button -->
                 <div class="flex justify-center">
-                    <blockonomics-pay-button uid="b0306ab59df64920" label="Pay with Crypto"> </blockonomics-pay-button>
+                    <blockonomics-pay-button uid="b0306ab59df64920" label="Pay with Crypto"></blockonomics-pay-button>
                 </div>
             </div>
 
@@ -194,140 +187,5 @@
 
     <!-- Blockonomics Payment Button Script -->
     <script src="https://www.blockonomics.co/js/pay-button.js"></script>
-
-    <!-- Elevate Dynamically Inserted Blockonomics Popups/Modals/Iframes & Guard #follow-x-btn -->
-    <script>
-        (function () {
-            const MAX_Z = '2147483647';
-            const followBtn = document.getElementById('follow-x-btn');
-
-            function isBlockonomicsElement(el) {
-                if (!el || el.nodeType !== 1) return false;
-                const tag = (el.tagName || '').toLowerCase();
-                const id = (el.id || '').toLowerCase();
-                const cls = typeof el.className === 'string' ? el.className.toLowerCase() : '';
-                const src = (el.getAttribute('src') || '').toLowerCase();
-
-                return (
-                    tag.includes('blockonomics') ||
-                    id.includes('blockonomics') ||
-                    cls.includes('blockonomics') ||
-                    src.includes('blockonomics.co')
-                );
-            }
-
-            function isVisiblePopupOrModal(el) {
-                if (!el || el.nodeType !== 1) return false;
-                const tag = (el.tagName || '').toLowerCase();
-                const rect = el.getBoundingClientRect();
-                const style = window.getComputedStyle(el);
-                const isHidden =
-                    style.display === 'none' ||
-                    style.visibility === 'hidden' ||
-                    parseFloat(style.opacity || '1') === 0 ||
-                    (rect.width === 0 && rect.height === 0);
-
-                if (isHidden) return false;
-                return (
-                    tag === 'iframe' ||
-                    tag === 'dialog' ||
-                    style.position === 'fixed' ||
-                    style.position === 'absolute' ||
-                    (rect.width > 180 && rect.height > 180)
-                );
-            }
-
-            function setFollowButtonSuppressed(suppressed) {
-                document.body.classList.toggle('blockonomics-modal-open', suppressed);
-                if (!followBtn) return;
-                if (suppressed) {
-                    followBtn.style.setProperty('z-index', '0', 'important');
-                    followBtn.style.setProperty('pointer-events', 'none', 'important');
-                } else {
-                    followBtn.style.removeProperty('z-index');
-                    followBtn.style.removeProperty('pointer-events');
-                }
-            }
-
-            function syncModalState() {
-                const candidates = Array.from(document.querySelectorAll('body *')).filter(isBlockonomicsElement);
-                let modalOpen = false;
-
-                candidates.forEach((node) => {
-                    const tag = (node.tagName || '').toLowerCase();
-                    if (tag !== 'blockonomics-pay-button') {
-                        node.style.setProperty('z-index', MAX_Z, 'important');
-                        if (isVisiblePopupOrModal(node)) {
-                            node.classList.add('blockonomics-popup-elevated');
-                            modalOpen = true;
-                        }
-                    }
-                });
-
-                setFollowButtonSuppressed(modalOpen);
-            }
-
-            function elevateBlockonomicsNode(node) {
-                if (!node || node.nodeType !== 1) return;
-
-                if (isBlockonomicsElement(node)) {
-                    const tag = (node.tagName || '').toLowerCase();
-                    if (tag !== 'blockonomics-pay-button') {
-                        node.style.setProperty('z-index', MAX_Z, 'important');
-                        const computed = window.getComputedStyle(node);
-                        if (computed.position === 'fixed' || computed.position === 'absolute' || tag === 'iframe') {
-                            node.classList.add('blockonomics-popup-elevated');
-                        }
-                    }
-                }
-
-                if (typeof node.querySelectorAll === 'function') {
-                    node.querySelectorAll('iframe, div, section, dialog, [id*="blockonomics"], [class*="blockonomics"]').forEach((child) => {
-                        if (isBlockonomicsElement(child) && (child.tagName || '').toLowerCase() !== 'blockonomics-pay-button') {
-                            child.style.setProperty('z-index', MAX_Z, 'important');
-                        }
-                    });
-                }
-
-                syncModalState();
-            }
-
-            function scanExistingAndWatch() {
-                document.querySelectorAll('body *').forEach(elevateBlockonomicsNode);
-                syncModalState();
-
-                const observer = new MutationObserver((mutations) => {
-                    for (const mutation of mutations) {
-                        mutation.addedNodes.forEach((addedNode) => {
-                            elevateBlockonomicsNode(addedNode);
-                        });
-                        if (mutation.type === 'attributes' && mutation.target) {
-                            elevateBlockonomicsNode(mutation.target);
-                        }
-                    }
-                    syncModalState();
-                });
-
-                observer.observe(document.documentElement, {
-                    childList: true,
-                    subtree: true,
-                    attributes: true,
-                    attributeFilter: ['style', 'class', 'open']
-                });
-
-                document.addEventListener('click', () => {
-                    setTimeout(syncModalState, 50);
-                    setTimeout(syncModalState, 250);
-                    setTimeout(syncModalState, 600);
-                }, true);
-            }
-
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', scanExistingAndWatch);
-            } else {
-                scanExistingAndWatch();
-            }
-        })();
-    </script>
 </body>
 </html>
