@@ -41,7 +41,6 @@
             font-family: 'Inter', sans-serif;
         }
 
-        /* Ambient background glow & radial gradient effects */
         .ambient-glow {
             background: radial-gradient(circle at 50% 40%, rgba(27, 67, 44, 0.35) 0%, rgba(14, 36, 23, 0.2) 45%, rgba(10, 12, 10, 0.95) 100%);
         }
@@ -51,7 +50,6 @@
             box-shadow: 0 0 35px -5px rgba(15, 46, 27, 0.5), inset 0 0 25px rgba(27, 67, 44, 0.2);
         }
 
-        /* Custom glow animations */
         @keyframes pulseGlow {
             0%, 100% { opacity: 0.4; transform: scale(1); }
             50% { opacity: 0.7; transform: scale(1.05); }
@@ -61,12 +59,37 @@
             animation: pulseGlow 8s infinite ease-in-out;
         }
 
-        /* Metallic / Glowing Text Effect */
         .text-glow {
             text-shadow: 0 0 20px rgba(76, 174, 79, 0.3), 0 0 40px rgba(27, 67, 44, 0.4);
         }
 
-        /* Keep Blockonomics payment modals/popups/iframes above page elements */
+        /* Ensure Blockonomics custom button is tappable on mobile and styled if script is blocked */
+        blockonomics-pay-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 50;
+            pointer-events: auto !important;
+            touch-action: manipulation;
+            cursor: pointer;
+            min-height: 44px;
+        }
+
+        /* Fallback button styling only if custom element hasn't hydrated yet */
+        blockonomics-pay-button:not(:defined) {
+            background: linear-gradient(135deg, #2e7d32, #1b432c);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.75rem 1.75rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(76, 174, 79, 0.6);
+            box-shadow: 0 4px 20px rgba(46, 125, 50, 0.35);
+        }
+
+        /* Keep Blockonomics modals/iframes above everything */
+        #blockoPayModal,
         .blockonomics-modal,
         .blockonomics-overlay,
         [id*="blockonomics"]:not(blockonomics-pay-button),
@@ -78,7 +101,7 @@
 </head>
 <body class="h-full flex flex-col justify-between overflow-x-hidden antialiased selection:bg-brand-emerald selection:text-white">
 
-    <!-- Background Layer with Subtle Organic/Botanical Geometry -->
+    <!-- Background Layer -->
     <div class="fixed inset-0 pointer-events-none z-0 ambient-glow"></div>
     <div class="fixed inset-0 pointer-events-none z-0 opacity-15 pulse-bg bg-[radial-gradient(#2e7d32_1px,transparent_1px)] [background-size:32px_32px]"></div>
 
@@ -90,7 +113,6 @@
             <div class="mb-8 flex justify-center">
                 <div class="relative flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-brand-deep/60 border border-brand-emerald/40 shadow-lg shadow-brand-darkest group overflow-hidden p-2">
                     <div class="absolute inset-0 rounded-full bg-brand-accent/10 filter blur-md group-hover:bg-brand-accent/25 transition-all"></div>
-                    <!-- Source Image -->
                     <img 
                         src="/images/IMG_5499.PNG" 
                         alt="The Free Berry Icon" 
@@ -112,7 +134,7 @@
                 <div class="h-[1px] w-12 sm:w-20 bg-gradient-to-l from-transparent to-brand-emerald/60"></div>
             </div>
 
-            <!-- Single Sentence Description (530 characters) -->
+            <!-- Description -->
             <p class="text-base sm:text-lg lg:text-xl text-emerald-100/90 leading-relaxed sm:leading-loose font-normal max-w-3xl mx-auto tracking-wide text-justify sm:text-center">
                 Rooted in the sacred sovereignty of our ancestral lands, The Free Berry stands as a beacon of self-reliance, living sustainably within our own means while honoring the deep values of truth, resilience, and harmony with the Earth. Dedicated to nurturing our people through timeless traditions, we cultivate the soil with honor, defend what truly holds sacred value, and walk forward in quiet power as a testament to sovereign faith, enduring freedom, and the eternal gifts of the Creator.
             </p>
@@ -128,7 +150,6 @@
                     </span>
                 </div>
 
-                <!-- Donation Description & Freeberry Cash Gratuity Details -->
                 <p class="text-xs sm:text-sm text-emerald-100/85 mb-3 leading-relaxed">
                     Contribute funds to Freeberry. Each $1 donated awards 10 Freeberry Cash as gratuity. Please provide your TRX wallet address to receive tokens
                 </p>
@@ -154,7 +175,7 @@
                 </div>
 
                 <!-- Blockonomics Direct Crypto Button -->
-                <div class="flex justify-center">
+                <div id="crypto-pay-wrapper" class="relative z-30 flex flex-col items-center justify-center">
                     <blockonomics-pay-button uid="b0306ab59df64920" label="Pay with Crypto"></blockonomics-pay-button>
                 </div>
             </div>
@@ -163,12 +184,8 @@
             <div class="mt-7 flex justify-center">
                 <a id="follow-x-btn" href="https://x.com/raspberrygov" target="_blank" rel="noopener noreferrer" 
                    class="group relative z-0 inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold tracking-wider text-white transition-[color,background-color,border-color,box-shadow] duration-300 ease-out bg-brand-deep border border-brand-emerald/50 rounded-full shadow-lg overflow-hidden hover:border-brand-accent hover:shadow-[0_0_25px_rgba(76,174,79,0.4)]">
-                    <!-- Glow Overlay on Hover -->
                     <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-brand-forest via-brand-emerald to-brand-forest opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out"></span>
-                    
-                    <!-- Content -->
                     <span class="relative flex items-center space-x-3">
-                        <!-- X SVG Icon -->
                         <svg class="w-4 h-4 fill-current text-emerald-200 group-hover:text-white transition-colors" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                         </svg>
@@ -187,5 +204,29 @@
 
     <!-- Blockonomics Payment Button Script -->
     <script src="https://www.blockonomics.co/js/pay-button.js"></script>
+
+    <!-- Mobile Touch & Blocked-Script Fallback -->
+    <script>
+        (function () {
+            const btn = document.querySelector('blockonomics-pay-button');
+            if (!btn) return;
+
+            const uid = btn.getAttribute('uid') || 'b0306ab59df64920';
+            const fallbackUrl = 'https://www.blockonomics.co/pay-url/' + encodeURIComponent(uid);
+
+            btn.addEventListener('click', function () {
+                const isDefined = window.customElements && window.customElements.get('blockonomics-pay-button');
+                const hasWidget = isDefined || btn.shadowRoot || btn.querySelector('button, a, iframe');
+
+                // If the external script was blocked or failed to open a modal after 400ms, open hosted payment URL
+                setTimeout(function () {
+                    const modalOpen = document.querySelector('#blockoPayModal, .blockonomics-modal, iframe[src*="blockonomics.co"]');
+                    if (!hasWidget || !modalOpen) {
+                        window.location.href = fallbackUrl;
+                    }
+                }, 400);
+            });
+        })();
+    </script>
 </body>
 </html>
