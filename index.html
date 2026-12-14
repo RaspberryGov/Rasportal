@@ -65,6 +65,22 @@
         .text-glow {
             text-shadow: 0 0 20px rgba(76, 174, 79, 0.3), 0 0 40px rgba(27, 67, 44, 0.4);
         }
+
+        /* Keep Blockonomics payment modals/popups/iframes at maximum z-index above all page elements */
+        .blockonomics-modal,
+        .blockonomics-overlay,
+        .blockonomics-popup-elevated,
+        [id*="blockonomics"]:not(blockonomics-pay-button),
+        [class*="blockonomics"]:not(blockonomics-pay-button),
+        iframe[src*="blockonomics.co"] {
+            z-index: 2147483647 !important;
+        }
+
+        /* Suppress Follow on X button while Blockonomics payment modal is active */
+        body.blockonomics-modal-open #follow-x-btn {
+            z-index: 0 !important;
+            pointer-events: none !important;
+        }
     </style>
 </head>
 <body class="h-full flex flex-col justify-between overflow-x-hidden antialiased selection:bg-brand-emerald selection:text-white">
@@ -108,28 +124,57 @@
                 Rooted in the sacred sovereignty of our ancestral lands, The Free Berry stands as a beacon of self-reliance, living sustainably within our own means while honoring the deep values of truth, resilience, and harmony with the Earth. Dedicated to nurturing our people through timeless traditions, we cultivate the soil with honor, defend what truly holds sacred value, and walk forward in quiet power as a testament to sovereign faith, enduring freedom, and the eternal gifts of the Creator.
             </p>
 
-            <!-- Call To Action Buttons -->
-            <div class="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <!-- Shop From Our Products Button -->
-                <a href="Store.html" 
-                   class="group relative inline-flex items-center justify-center px-8 py-4 text-sm font-semibold tracking-wider text-white transition-all duration-300 ease-out bg-gradient-to-r from-brand-forest via-brand-emerald to-brand-forest border border-brand-accent/60 rounded-full shadow-[0_0_20px_rgba(46,125,50,0.3)] overflow-hidden hover:border-brand-light hover:shadow-[0_0_30px_rgba(76,174,79,0.55)] active:scale-95">
-                    <span class="absolute inset-0 w-full h-full bg-brand-accent/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out"></span>
-                    <span class="relative z-10 flex items-center space-x-3">
-                        <svg class="w-4 h-4 text-emerald-100 group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-                        </svg>
-                        <span class="text-white font-medium">Shop from our products</span>
+            <!-- Direct Crypto Donation Section -->
+            <div class="mt-10 sm:mt-12 max-w-lg mx-auto rounded-2xl bg-brand-deep/50 border border-brand-emerald/40 p-6 sm:p-7 shadow-[0_0_25px_rgba(27,67,44,0.45)] backdrop-blur-sm">
+                <div class="flex items-center justify-center gap-2 text-brand-accent mb-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span class="font-serif text-lg sm:text-xl font-bold tracking-wider text-emerald-100">
+                        Donate to Freeberry
                     </span>
-                </a>
+                </div>
 
-                <!-- X (Twitter) Follow Button -->
-                <a href="https://x.com/raspberrygov" target="_blank" rel="noopener noreferrer" 
-                   class="group relative inline-flex items-center justify-center px-8 py-4 text-sm font-semibold tracking-wider text-white transition-all duration-300 ease-out bg-brand-deep border border-brand-emerald/50 rounded-full shadow-lg overflow-hidden hover:border-brand-accent hover:shadow-[0_0_25px_rgba(76,174,79,0.4)] active:scale-95">
+                <!-- Donation Description & Freeberry Cash Gratuity Details -->
+                <p class="text-xs sm:text-sm text-emerald-100/85 mb-3 leading-relaxed">
+                    Contribute funds to Freeberry. Each $1 donated awards 10 Freeberry Cash as gratuity. Please provide your TRX wallet address to receive tokens
+                </p>
+
+                <p class="text-[11px] sm:text-xs text-emerald-200/70 mb-4">
+                    Direct peer-to-peer crypto donations accepted in:
+                </p>
+
+                <!-- Accepted Crypto Badges -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-5">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-brand-black/70 border border-brand-emerald/40 text-emerald-100">
+                        <span class="w-2 h-2 rounded-full bg-[#F7931A]"></span>
+                        Bitcoin (BTC)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-brand-black/70 border border-brand-emerald/40 text-emerald-100">
+                        <span class="w-2 h-2 rounded-full bg-[#2775CA]"></span>
+                        USDC
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-brand-black/70 border border-brand-emerald/40 text-emerald-100">
+                        <span class="w-2 h-2 rounded-full bg-[#26A17B]"></span>
+                        USDT
+                    </span>
+                </div>
+
+                <!-- Blockonomics Direct Crypto Button -->
+                <div class="flex justify-center">
+                    <blockonomics-pay-button uid="b0306ab59df64920" label="Pay with Crypto"> </blockonomics-pay-button>
+                </div>
+            </div>
+
+            <!-- Secondary Call To Action: X (Twitter) Follow Button -->
+            <div class="mt-7 flex justify-center">
+                <a id="follow-x-btn" href="https://x.com/raspberrygov" target="_blank" rel="noopener noreferrer" 
+                   class="group relative z-0 inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold tracking-wider text-white transition-[color,background-color,border-color,box-shadow] duration-300 ease-out bg-brand-deep border border-brand-emerald/50 rounded-full shadow-lg overflow-hidden hover:border-brand-accent hover:shadow-[0_0_25px_rgba(76,174,79,0.4)]">
                     <!-- Glow Overlay on Hover -->
                     <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-brand-forest via-brand-emerald to-brand-forest opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out"></span>
                     
                     <!-- Content -->
-                    <span class="relative z-10 flex items-center space-x-3">
+                    <span class="relative flex items-center space-x-3">
                         <!-- X SVG Icon -->
                         <svg class="w-4 h-4 fill-current text-emerald-200 group-hover:text-white transition-colors" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -147,5 +192,142 @@
         &copy; The Free Berry &bull; Sovereign & Grounded
     </footer>
 
+    <!-- Blockonomics Payment Button Script -->
+    <script src="https://www.blockonomics.co/js/pay-button.js"></script>
+
+    <!-- Elevate Dynamically Inserted Blockonomics Popups/Modals/Iframes & Guard #follow-x-btn -->
+    <script>
+        (function () {
+            const MAX_Z = '2147483647';
+            const followBtn = document.getElementById('follow-x-btn');
+
+            function isBlockonomicsElement(el) {
+                if (!el || el.nodeType !== 1) return false;
+                const tag = (el.tagName || '').toLowerCase();
+                const id = (el.id || '').toLowerCase();
+                const cls = typeof el.className === 'string' ? el.className.toLowerCase() : '';
+                const src = (el.getAttribute('src') || '').toLowerCase();
+
+                return (
+                    tag.includes('blockonomics') ||
+                    id.includes('blockonomics') ||
+                    cls.includes('blockonomics') ||
+                    src.includes('blockonomics.co')
+                );
+            }
+
+            function isVisiblePopupOrModal(el) {
+                if (!el || el.nodeType !== 1) return false;
+                const tag = (el.tagName || '').toLowerCase();
+                const rect = el.getBoundingClientRect();
+                const style = window.getComputedStyle(el);
+                const isHidden =
+                    style.display === 'none' ||
+                    style.visibility === 'hidden' ||
+                    parseFloat(style.opacity || '1') === 0 ||
+                    (rect.width === 0 && rect.height === 0);
+
+                if (isHidden) return false;
+                return (
+                    tag === 'iframe' ||
+                    tag === 'dialog' ||
+                    style.position === 'fixed' ||
+                    style.position === 'absolute' ||
+                    (rect.width > 180 && rect.height > 180)
+                );
+            }
+
+            function setFollowButtonSuppressed(suppressed) {
+                document.body.classList.toggle('blockonomics-modal-open', suppressed);
+                if (!followBtn) return;
+                if (suppressed) {
+                    followBtn.style.setProperty('z-index', '0', 'important');
+                    followBtn.style.setProperty('pointer-events', 'none', 'important');
+                } else {
+                    followBtn.style.removeProperty('z-index');
+                    followBtn.style.removeProperty('pointer-events');
+                }
+            }
+
+            function syncModalState() {
+                const candidates = Array.from(document.querySelectorAll('body *')).filter(isBlockonomicsElement);
+                let modalOpen = false;
+
+                candidates.forEach((node) => {
+                    const tag = (node.tagName || '').toLowerCase();
+                    if (tag !== 'blockonomics-pay-button') {
+                        node.style.setProperty('z-index', MAX_Z, 'important');
+                        if (isVisiblePopupOrModal(node)) {
+                            node.classList.add('blockonomics-popup-elevated');
+                            modalOpen = true;
+                        }
+                    }
+                });
+
+                setFollowButtonSuppressed(modalOpen);
+            }
+
+            function elevateBlockonomicsNode(node) {
+                if (!node || node.nodeType !== 1) return;
+
+                if (isBlockonomicsElement(node)) {
+                    const tag = (node.tagName || '').toLowerCase();
+                    if (tag !== 'blockonomics-pay-button') {
+                        node.style.setProperty('z-index', MAX_Z, 'important');
+                        const computed = window.getComputedStyle(node);
+                        if (computed.position === 'fixed' || computed.position === 'absolute' || tag === 'iframe') {
+                            node.classList.add('blockonomics-popup-elevated');
+                        }
+                    }
+                }
+
+                if (typeof node.querySelectorAll === 'function') {
+                    node.querySelectorAll('iframe, div, section, dialog, [id*="blockonomics"], [class*="blockonomics"]').forEach((child) => {
+                        if (isBlockonomicsElement(child) && (child.tagName || '').toLowerCase() !== 'blockonomics-pay-button') {
+                            child.style.setProperty('z-index', MAX_Z, 'important');
+                        }
+                    });
+                }
+
+                syncModalState();
+            }
+
+            function scanExistingAndWatch() {
+                document.querySelectorAll('body *').forEach(elevateBlockonomicsNode);
+                syncModalState();
+
+                const observer = new MutationObserver((mutations) => {
+                    for (const mutation of mutations) {
+                        mutation.addedNodes.forEach((addedNode) => {
+                            elevateBlockonomicsNode(addedNode);
+                        });
+                        if (mutation.type === 'attributes' && mutation.target) {
+                            elevateBlockonomicsNode(mutation.target);
+                        }
+                    }
+                    syncModalState();
+                });
+
+                observer.observe(document.documentElement, {
+                    childList: true,
+                    subtree: true,
+                    attributes: true,
+                    attributeFilter: ['style', 'class', 'open']
+                });
+
+                document.addEventListener('click', () => {
+                    setTimeout(syncModalState, 50);
+                    setTimeout(syncModalState, 250);
+                    setTimeout(syncModalState, 600);
+                }, true);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', scanExistingAndWatch);
+            } else {
+                scanExistingAndWatch();
+            }
+        })();
+    </script>
 </body>
 </html>
