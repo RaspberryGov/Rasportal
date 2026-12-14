@@ -4,14 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>The Free Berry</title>
-  <!-- Load Tailwind CSS for clean, minimal responsive utilities -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Inter font for refined editorial typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
-    /* Strict monotone off-white & charcoal palette without clipping or fixed-position traps */
+    /* Monotone off-white and charcoal foundation without fixed-position traps */
     html, body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #F6F6F5;
@@ -24,12 +22,17 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Monotone grayscale filter isolated strictly to the logo image */
-    .monotone-logo {
+    /* Editorial serif for the main Free Berry statement */
+    .editorial-serif {
+      font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    }
+
+    /* Monotone filter applied strictly to the logo image */
+    .logo-img {
       filter: grayscale(100%) contrast(105%);
     }
 
-    /* Keep button wrapper clean without creating a stacking context trap */
+    /* Keep Blockonomics button wrapper free of transforms or stacking traps */
     blockonomics-pay-button {
       display: inline-block;
       max-width: 100%;
@@ -105,46 +108,86 @@
     <img
       src="/images/IMG_5499.PNG"
       alt="The Free Berry Logo"
-      class="monotone-logo h-12 sm:h-14 w-auto object-contain rounded"
+      class="logo-img h-12 sm:h-14 w-auto object-contain rounded"
       onerror="this.onerror=null; this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
     />
-    <!-- Minimalist SVG fallback in case /images/IMG_5499.PNG is unavailable in preview -->
+    <!-- Clean inline SVG fallback in case /images/IMG_5499.PNG is unavailable in preview -->
     <div id="logo-fallback" class="hidden inline-flex items-center justify-center w-12 h-12 rounded-full border border-[#181817]/30 bg-white">
-      <svg class="w-6 h-6 text-[#181817]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="11" r="2.2" fill="currentColor" />
-        <circle cx="9.2" cy="13.2" r="2.2" fill="currentColor" />
-        <circle cx="14.8" cy="13.2" r="2.2" fill="currentColor" />
-        <circle cx="10.5" cy="16.2" r="2.2" fill="currentColor" />
-        <circle cx="13.5" cy="16.2" r="2.2" fill="currentColor" />
-        <circle cx="12" cy="18.6" r="1.9" fill="currentColor" />
-        <path d="M12 8.5C12 6.5 13.5 5 15.5 4.5" />
-        <path d="M12 8.5C11 6.8 9.2 6 7.5 6.2" />
+      <svg class="w-6 h-6 text-[#181817]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-label="The Free Berry Emblem">
+        <circle cx="12" cy="11" r="2.2" />
+        <circle cx="9.2" cy="13.5" r="2.2" />
+        <circle cx="14.8" cy="13.5" r="2.2" />
+        <circle cx="12" cy="16.2" r="2.2" />
+        <path d="M12 8.5V5.5" />
+        <path d="M12 6.5C14.5 5 16.5 5.5 17 7C15 7.8 13.2 7.5 12 6.5Z" />
       </svg>
     </div>
   </header>
 
-  <!-- 2. Center / Main Content Description -->
-  <main class="w-full max-w-2xl mx-auto my-auto py-14 sm:py-24">
-    <p class="text-base sm:text-lg md:text-[1.15rem] leading-[1.85] font-light tracking-[-0.01em] text-[#181817]">
-      <strong class="font-medium text-[#181817]">The Free Berry</strong> is a sovereign individual growing on a wild bramble, untamed by commercial rows or market expectations and uncultivated for profit. Rather than striving for uniform size or shelf life, it ripens at its own pace, drawing nourishment strictly from what the rain, sun, and soil naturally provide. Living within its means and true to the land’s limits, it relies on deep roots and protective thorns to weather lean seasons without exhausting its habitat. Yet independence on the bramble is never isolation: its blossoms feed pollinators, its sweet fruit nourishes birds and passersby, and its shared seeds sustain the surrounding ecosystem—radiating quiet generosity and positive energy as an active, grounded part of its community.
+  <!-- 2. Main Editorial Statement -->
+  <main class="w-full max-w-2xl mx-auto my-14 sm:my-20">
+    <p class="editorial-serif text-lg sm:text-[1.35rem] leading-[1.78] font-normal text-[#181817] tracking-[-0.005em]">
+      The <strong class="font-medium">Free Berry</strong> is a sovereign individual growing on a wild bramble, untamed by commercial rows or market expectations and uncultivated for profit. Rather than striving for uniform size or shelf life, it ripens at its own pace, drawing nourishment strictly from what the rain, sun, and soil naturally provide. Living within its means and true to the land’s limits, it relies on deep roots and protective thorns to weather lean seasons without exhausting its habitat. Yet independence on the bramble is never isolation: its blossoms feed pollinators, its sweet fruit nourishes birds and passersby, and its shared seeds sustain the surrounding ecosystem—radiating quiet generosity and positive energy as an active, grounded part of its community.
     </p>
   </main>
 
-  <!-- 3. Bottom Small Donation Column -->
-  <footer class="w-full max-w-2xl mx-auto pb-4">
-    <div class="w-full max-w-xs border-t border-[#181817]/25 pt-5 flex flex-col items-start gap-2.5">
-      <div class="flex flex-col gap-1">
-        <span class="text-xs uppercase tracking-[0.14em] font-medium text-[#181817]/75">
-          Donate to the Freeberry
-        </span>
-        <p class="text-[11px] leading-relaxed font-normal text-[#181817]/60">
+  <!-- 3 & 4. Bottom Donation Column & Free Berry Cash Tokenomics Column -->
+  <footer class="w-full max-w-2xl mx-auto pb-8 flex flex-col gap-8">
+
+    <!-- 3. Donation Column -->
+    <section aria-labelledby="donate-heading" class="w-full max-w-[340px] border-t border-[#DCDCD9] pt-5 flex flex-col items-start gap-3">
+      <div class="flex flex-col gap-1.5">
+        <h2 id="donate-heading" class="text-xs uppercase tracking-[0.14em] font-medium text-[#181817]">
+          DONATE TO THE FREEBERRY
+        </h2>
+        <p class="text-[0.8125rem] leading-relaxed font-normal text-[#6E6E6A]">
           Give $1, get 10 free berry cash tokens. (While supply lasts, TRX address required.)
         </p>
       </div>
-      <div class="pt-1">
+      <div class="pt-0.5">
         <blockonomics-pay-button uid="b0306ab59df64920" label="Pay with Crypto"></blockonomics-pay-button>
       </div>
-    </div>
+    </section>
+
+    <!-- 4. Free Berry Cash Tokenomics Column -->
+    <section aria-labelledby="tokenomics-heading" class="w-full max-w-[340px] border-t border-[#DCDCD9] pt-5 flex flex-col items-start gap-3">
+      <div class="flex flex-col gap-1.5">
+        <h2 id="tokenomics-heading" class="text-xs uppercase tracking-[0.14em] font-medium text-[#181817]">
+          FREE BERRY CASH TOKENOMICS
+        </h2>
+        <p class="text-[0.8125rem] leading-relaxed font-normal text-[#6E6E6A]">
+          Built on the TRON blockchain, Free Berry Cash is a free utility token awarded to contributors. It empowers members to barter goods and services seamlessly within our ecosystem, holding no external monetary value and serving neither as a financial investment nor a currency replacement.
+        </p>
+      </div>
+
+      <dl class="w-full flex flex-col text-[0.8125rem] leading-relaxed text-[#6E6E6A] divide-y divide-[#E8E8E5] border-t border-b border-[#E8E8E5]">
+        <div class="py-1.5 flex flex-col gap-0.5">
+          <dt class="font-medium text-[#181817]">Network / Standard</dt>
+          <dd>TRON (TRC-20)</dd>
+        </div>
+        <div class="py-1.5 flex flex-col gap-0.5">
+          <dt class="font-medium text-[#181817]">Smart Contract Address</dt>
+          <dd class="font-mono text-[0.75rem] tracking-wide text-[#8A8A85]">TBD</dd>
+        </div>
+        <div class="py-1.5 flex flex-col gap-0.5">
+          <dt class="font-medium text-[#181817]">Symbol</dt>
+          <dd>FBC</dd>
+        </div>
+        <div class="py-1.5 flex flex-col gap-0.5">
+          <dt class="font-medium text-[#181817]">Initial Supply</dt>
+          <dd>100,000 FBC (new tokens minted solely from staking)</dd>
+        </div>
+        <div class="py-1.5 flex flex-col gap-0.5">
+          <dt class="font-medium text-[#181817]">Initial Distribution</dt>
+          <dd>10 FBC per $1 donated (while supply lasts)</dd>
+        </div>
+        <div class="py-1.5 flex flex-col gap-0.5">
+          <dt class="font-medium text-[#181817]">Annual Staking Interest</dt>
+          <dd>9%</dd>
+        </div>
+      </dl>
+    </section>
+
   </footer>
 
   <!-- Ensure any dynamically injected Blockonomics pop-up fits mobile screens cleanly -->
