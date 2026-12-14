@@ -1,286 +1,137 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="h-full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Freeberry — Living Off the Land, Within Our Means</title>
+    <title>The Free Berry</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0a0c0a',
+                            darkest: '#050c07',
+                            deep: '#0e2417',
+                            forest: '#1b432c',
+                            emerald: '#2e7d32',
+                            accent: '#4cae4f',
+                            light: '#a3e635',
+                            text: '#e2f1e7'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg-color: #000000;
-            --text-color: #ffffff;
-            --border-color: #ffffff;
-            --dim-color: #888888;
-            --card-bg: #000000;
-            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: var(--font-mono);
-            font-size: 10.5px;
-            line-height: 1.4;
-            letter-spacing: -0.01em;
-            padding: 1rem 0;
-            width: 60%;
-            margin: 0 auto;
+            background-color: #0a0c0a;
+            color: #e2f1e7;
+            font-family: 'Inter', sans-serif;
         }
 
-        /* Header Layout */
-        header {
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0.75rem;
-            margin-bottom: 1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
+        /* Ambient background glow & radial gradient effects */
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 40%, rgba(27, 67, 44, 0.35) 0%, rgba(14, 36, 23, 0.2) 45%, rgba(10, 12, 10, 0.95) 100%);
         }
 
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.75rem;
+        .hero-border {
+            border: 1px solid rgba(46, 125, 50, 0.25);
+            box-shadow: 0 0 35px -5px rgba(15, 46, 27, 0.5), inset 0 0 25px rgba(27, 67, 44, 0.2);
         }
 
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
+        /* Custom glow animations */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
         }
 
-        .nav-icon {
-            width: 28px;
-            height: 28px;
-            object-fit: contain;
+        .pulse-bg {
+            animation: pulseGlow 8s infinite ease-in-out;
         }
 
-        .logo-text h1 {
-            font-size: 1.2rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .logo-text p {
-            color: var(--dim-color);
-            font-size: 0.7rem;
-            margin-top: 0.15rem;
-        }
-
-        /* Nav Launch Button */
-        .btn-launch-etf {
-            background-color: #ffffff;
-            color: #000000;
-            border: 1px solid #ffffff;
-            padding: 0.35rem 0.7rem;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            font-weight: bold;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            display: inline-flex;
-            align-items: center;
-            transition: background-color 0.2s, color 0.2s;
-        }
-
-        .btn-launch-etf:hover {
-            background-color: #000000;
-            color: #ffffff;
-        }
-
-        /* Grid Layouts - Tighter Uniform Spacing */
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-        }
-
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-        }
-
-        @media (max-width: 1200px) {
-            body {
-                width: 80%;
-            }
-        }
-
-        @media (max-width: 1024px) {
-            body {
-                width: 90%;
-                padding: 0.75rem 0;
-            }
-            .grid-2, .grid-3, .grid-4 {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Column Card Modules */
-        .module {
-            border: 1px solid var(--border-color);
-            padding: 0.75rem;
-            background-color: var(--card-bg);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            margin-bottom: 1rem;
-        }
-
-        .module h2 {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0.4rem;
-            margin-bottom: 0.5rem;
-            letter-spacing: 0.05em;
-        }
-
-        .module p {
-            color: var(--dim-color);
-            margin-bottom: 0.5rem;
-            font-size: 0.75rem;
-        }
-
-        .module p strong {
-            color: var(--text-color);
-        }
-
-        /* Metaphor Number Blocks */
-        .metaphor-num {
-            font-size: 1rem;
-            font-weight: bold;
-            margin-bottom: 0.3rem;
-            border-bottom: 1px dashed var(--dim-color);
-            padding-bottom: 0.15rem;
-            display: inline-block;
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--border-color);
-            padding-top: 0.75rem;
-            margin-top: 1.25rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            font-size: 0.7rem;
-            color: var(--dim-color);
-        }
-
-        footer a {
-            color: var(--text-color);
-            text-decoration: none;
+        /* Metallic / Glowing Text Effect */
+        .text-glow {
+            text-shadow: 0 0 20px rgba(76, 174, 79, 0.3), 0 0 40px rgba(27, 67, 44, 0.4);
         }
     </style>
 </head>
-<body>
+<body class="h-full flex flex-col justify-between overflow-x-hidden antialiased selection:bg-brand-emerald selection:text-white">
 
-    <!-- HEADER -->
-    <header>
-        <div class="header-top">
-            <div class="logo-area">
-                <img src="images/RASblem.png" alt="Freeberry Navigation Icon" class="nav-icon">
-                <div class="logo-text">
-                    <h1>Freeberry</h1>
-                    <p>Living Off the Land, Within Our Means — Powered by Tron (TRX)</p>
+    <!-- Background Layer with Subtle Organic/Botanical Geometry -->
+    <div class="fixed inset-0 pointer-events-none z-0 ambient-glow"></div>
+    <div class="fixed inset-0 pointer-events-none z-0 opacity-15 pulse-bg bg-[radial-gradient(#2e7d32_1px,transparent_1px)] [background-size:32px_32px]"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+        <div class="max-w-4xl w-full mx-auto text-center hero-border rounded-3xl p-8 sm:p-12 lg:p-16 bg-gradient-to-b from-[#0e2417]/40 via-[#0a0c0a]/90 to-[#050c07]/95 backdrop-blur-md transition-all duration-500 hover:border-brand-emerald/40">
+            
+            <!-- Image Emblem / Crest -->
+            <div class="mb-8 flex justify-center">
+                <div class="relative flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-brand-deep/60 border border-brand-emerald/40 shadow-lg shadow-brand-darkest group overflow-hidden p-2">
+                    <div class="absolute inset-0 rounded-full bg-brand-accent/10 filter blur-md group-hover:bg-brand-accent/25 transition-all"></div>
+                    <!-- Source Image -->
+                    <img 
+                        src="IMG_5499.PNG" 
+                        alt="The South Head Berry Icon" 
+                        class="w-full h-full object-cover rounded-full relative z-10 transition-transform duration-500 group-hover:scale-105"
+                        onerror="this.onerror=null; this.src='https://placehold.co/200x200/0e2417/4cae4f?text=IMG_5499';"
+                    />
                 </div>
             </div>
-            <a href="BitcoinETF.html" class="btn-launch-etf">Launch Bitcoin Reserve</a>
-        </div>
-    </header>
 
-    <!-- SECTION 1: PLEDGE & CORE PILLARS -->
-    <section id="pledge" class="grid-2">
-        <div class="module">
-            <div>
-                <h2>Rooted in Freedom</h2>
-                <p><strong>Freeberry</strong> is a collective rooted in the wisdom of First Nations freedoms and traditions, prioritizing natural resources for sustenance and skill-sharing over commercial interests. Our collective consists of like-minded individuals dedicated to the principle of living sustainably off the land, while fostering and giving back to their local communities.
+            <!-- Header Title -->
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-emerald-100 via-brand-text to-emerald-300 mb-6 text-glow">
+                The Free Berry
+            </h1>
 
-We reject commercial exploitation of natural resources, focusing instead on sharing ancestral and practical knowledge to ensure self-sufficiency and communal well-being.</p>
+            <!-- Decorative Divider -->
+            <div class="flex items-center justify-center space-x-4 mb-8">
+                <div class="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-transparent to-brand-emerald/60"></div>
+                <div class="w-2 h-2 rounded-full bg-brand-accent shadow-[0_0_8px_#4cae4f]"></div>
+                <div class="h-[1px] w-12 sm:w-20 bg-gradient-to-l from-transparent to-brand-emerald/60"></div>
             </div>
-        </div>
-        <div class="module">
-            <div>
-                <h2>Our Pledge</h2>
-                <p><strong>Sustenance, Community, Knowledge.</strong></p>
-                <p>♦ <strong>Knowledge Sharing:</strong> Our collective members share crucial knowledge on foraging, sustainable harvesting, crafts, and natural building.</p>
-                <p>♦ <strong>Stewards of the Land:</strong> 
-Elders focus on utilizing resources mindfully and locally, ensuring the land remains abundant for future generations.</p>
-            </div>
-        </div>
-    </section>
 
-    <!-- SECTION 2: METAPHORS (GRID 4) -->
-    <section id="philosophy">
-        <div class="module">
-            <h2>The "Free Berry" Metaphor</h2>
-            <p>If we lean into the term "The Free Berry" as a metaphor for a free individual, it creates a vivid, organic image of autonomy. Rather than picturing freedom as something cold, stark, or mechanical, "Free Berry" evokes a natural, vibrant state of being.</p>
-        </div>
-        <div class="grid-4">
-            <div class="module">
-                <div>
-                    <div class="metaphor-num">01</div>
-                    <h2>Autonomy</h2>
-                    <p><strong>Rooted but Unowned.</strong> Grows on a wild bramble, owning its own timeline instead of being cultivated on a managed farm for corporate profit. Total self-ownership outside systemic dependencies.</p>
-                </div>
-            </div>
-            <div class="module">
-                <div>
-                    <div class="metaphor-num">02</div>
-                    <h2>Resilience</h2>
-                    <p><strong>Radical Self-Sufficiency.</strong> Flourishes on thorny bushes on rocky soil without artificial protection. Developing inner boundaries ('thorns') to protect sweetness and inner peace from exploitation.</p>
-                </div>
-            </div>
-            <div class="module">
-                <div>
-                    <div class="metaphor-num">03</div>
-                    <h2>Authenticity</h2>
-                    <p><strong>Native Vitality.</strong> Unadulterated and unpolished. Unmodified for supermarket display—asymmetrical or tart, deriving vibrant energy directly from the environment on its own terms.</p>
-                </div>
-            </div>
-            <div class="module">
-                <div>
-                    <div class="metaphor-num">04</div>
-                    <h2>Growth</h2>
-                    <p><strong>Complete Detachment.</strong> Ripes to the point of dropping effortlessly from the vine. Letting go of old attachments and comfort zones to fall into fresh soil and initiate new beginnings.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+            <!-- Single Sentence Description (530 characters) -->
+            <p class="text-base sm:text-lg lg:text-xl text-emerald-100/90 leading-relaxed sm:leading-loose font-normal max-w-3xl mx-auto tracking-wide text-justify sm:text-center">
+                Rooted in the sacred sovereignty of our ancestral lands, The Free Berry stands as a beacon of self-reliance, living sustainably within our own means while honoring the deep values of truth, resilience, and harmony with the Earth; bound by an unwavering faith in the Almighty Lord and dedicated to nurturing our people through timeless traditions, we cultivate the soil with honor, defend what truly holds sacred value, and walk forward in quiet power as a testament to sovereign faith, enduring freedom, and the eternal gifts of the Creator.
+            </p>
 
-    <!-- SECTION 5: LOCATION & FOOTER -->
-    <section id="location">
-        <div class="module">
-            <h2>Where We Are</h2>
-            <p><strong>From South Head to the Global Web.</strong> The physical heart of the Freeberry economy is situated in South Head, demonstrating tangible self-sufficiency. However, our economy is borderless; free-trade and bartering are encouraged anywhere individuals connect using bitcoin</p>
-        </div>
-    </section>
+            <!-- Bottom Call To Action: X (Twitter) Follow Button -->
+            <div class="mt-10 sm:mt-12 flex justify-center">
+                <a href="https://x.com/raspberrygov" target="_blank" rel="noopener noreferrer" 
+                   class="group relative inline-flex items-center justify-center px-8 py-4 text-sm font-semibold tracking-wider text-white transition-all duration-300 ease-out bg-brand-deep border border-brand-emerald/50 rounded-full shadow-lg overflow-hidden hover:border-brand-accent hover:shadow-[0_0_25px_rgba(76,174,79,0.4)] active:scale-95">
+                    <!-- Glow Overlay on Hover -->
+                    <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-brand-forest via-brand-emerald to-brand-forest opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out"></span>
+                    
+                    <!-- Content -->
+                    <span class="relative z-10 flex items-center space-x-3">
+                        <!-- X SVG Icon -->
+                        <svg class="w-4 h-4 fill-current text-emerald-200 group-hover:text-white transition-colors" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        <span class="text-emerald-100 group-hover:text-white font-medium">Follow on X</span>
+                    </span>
+                </a>
+            </div>
 
-    <footer>
-        <div>© 2025–2026 Freeberry First Nations. Powered by The Raspberry Governance.</div>
-        <div><a href="#pledge">Back to Top ↑</a></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 py-6 text-center text-xs text-brand-emerald/60 tracking-widest font-serif uppercase">
+        &copy; The Free Berry &bull; Sovereign & Grounded
     </footer>
 
 </body>
